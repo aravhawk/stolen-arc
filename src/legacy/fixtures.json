@@ -1,0 +1,31 @@
+{
+  "jump": {
+    "source": "#ghost=eJxjZGZgYGBiBAMGMOBfwMAguo-BQeQAAwNrFgMDAwvDKBgFtAMP_tMG2AMAYsdang",
+    "score": 5312,
+    "ticks": 5566,
+    "status": "save",
+    "flare": 9.727964761787513,
+    "rescued": 0
+  },
+  "drill": {
+    "source": "#ghost=eJxjZGJgYGBgBAMGMOBfwMDAzMDAwM3MwMD6goHBgIUBH_jxn3oAr0XkA5DR_DQyGwQANhxRow",
+    "score": 2819,
+    "ticks": 768,
+    "status": "save",
+    "flare": 6.006169242819824,
+    "rescued": 0
+  },
+  "sortie": {
+    "source": "#ghost=eJxjZGRgYGBgBAEGCOBfwMDA9Y-BQZudgakrkYGBTeI_fsDMMAooAqjByT7Qzhlp4AeB9E0QjPQMQGn4oQD-gfbN4AMAPbW9Vg",
+    "score": 11015,
+    "ticks": 2814,
+    "status": "impact",
+    "rescued": 1
+  },
+  "drop": {
+    "source": "#ghost=eJxjZAABRhBggAD-BQwMkgzIAAAN4ADP",
+    "score": 0,
+    "ticks": 6400,
+    "status": "impact"
+  }
+}

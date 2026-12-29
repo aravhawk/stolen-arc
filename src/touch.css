@@ -1,0 +1,145 @@
+/* Flight controls sit clear of the pressure arc. Only the primary hand
+   command has an outer detent, and every command accepts a second finger. */
+body.play #world,
+#touch-flight button {
+  touch-action: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+#touch-flight {
+  --thumb: clamp(58px, min(17vw, 13vh), 78px);
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  bottom: max(71px, min(14dvh, 152px));
+  inset-inline: 4%;
+  font:
+    650 clamp(12px, min(1.9dvh, 3.8vw), 15px)/1 'Archivo Variable',
+    sans-serif;
+}
+#touch-flight button {
+  position: relative;
+  isolation: isolate;
+  height: 44px;
+  min-width: 44px;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: var(--paper);
+  text-shadow:
+    0 1px 3px #000,
+    0 0 2px #00101d;
+}
+#touch-flight button::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  z-index: -1;
+  background: radial-gradient(ellipse, rgba(2, 9, 17, 0.62) 15%, transparent 71%);
+}
+#touch-flight button.held {
+  color: #a1f2ff;
+}
+#touch-flight button.held::after {
+  border-color: currentColor;
+}
+#touch-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, minmax(0, 44px));
+  column-gap: clamp(7px, 1.3vw, 12px);
+  align-items: center;
+}
+#touch-actions button:not(:last-child)::after {
+  content: '';
+  width: 21px;
+  border-top: 1px solid #faf9f18c;
+  position: absolute;
+  bottom: 6px;
+}
+#touch-actions button:last-child {
+  grid-row: span 2;
+  height: var(--thumb);
+  width: var(--thumb);
+  text-transform: uppercase;
+  font: 500 1em var(--mono);
+  letter-spacing: 0.035em;
+}
+#touch-actions button:last-child::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border: 2px solid;
+  border-inline-color: transparent;
+  border-radius: 100%;
+  opacity: 0.85;
+}
+#touch-actions button.held:last-child::after {
+  inset: 7px;
+  opacity: 1;
+}
+#touch-options {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 1vw;
+}
+#touch-options svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2.2;
+}
+#hud #touch-flight:not([hidden]) ~ #aria {
+  bottom: calc(max(71px, min(14dvh, 152px)) + 92px);
+}
+/* In portrait the chase view puts the pilot in the lower left. Stack
+   both banks by the screen edges and leave the centre open for the catch. */
+@media (max-aspect-ratio: 3/4) {
+  #touch-flight[data-phase='combat'] #touch-options {
+    flex-direction: column;
+    align-self: flex-end;
+    gap: 0;
+  }
+  #touch-flight[data-phase='combat'] #touch-actions {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, auto);
+    grid-template-rows: repeat(3, 44px) var(--thumb);
+  }
+  #touch-flight[data-phase='combat'] #touch-actions button:last-child {
+    grid-row: 4;
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}
+@media (max-width: 375px) {
+  #touch-flight {
+    inset-inline: 2.4%;
+  }
+  #touch-flight[data-phase='combat'] #touch-options {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+@media (max-height: 440px) {
+  #touch-flight {
+    bottom: clamp(64px, 17.5dvh, 76px);
+    --thumb: clamp(48px, 14dvh, 58px);
+    inset-inline: 2.8%;
+  }
+  #touch-flight[data-phase='combat'] #touch-actions {
+    grid-template-columns: repeat(3, auto) auto;
+  }
+  #hud #race-target[hidden] ~ #touch-flight:not([hidden]) ~ #aria {
+    top: 24%;
+    left: max(100px, 14%);
+    bottom: auto;
+  }
+}
+@media (pointer: coarse) {
+  :is(#pause, #result, #menu, #replay, #race-target, header) kbd:not(#shortcuts kbd) {
+    display: none;
+  }
+}

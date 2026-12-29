@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}} · Credits</title>
+    <link rel="icon" href="/favicon.svg" />
+    <style>
+      @font-face {
+        font-family: Archivo;
+        src: url('@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2');
+        font-display: swap;
+      }
+      :root {
+        color-scheme: dark;
+        font:
+          17px/1.45 Archivo,
+          sans-serif;
+        background: #08131d;
+        color: #f9f5e9;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        align-items: center;
+        background:
+          linear-gradient(90deg, #07111bfe 5%, #07111bf0 34%, #07111b12 84%),
+          url('./src/view/assets/opening-wide.webp') 62% 50% / cover no-repeat;
+      }
+      main {
+        margin: 6vh 8vw;
+        max-width: 27rem;
+      }
+      svg {
+        width: min(59vw, 14rem);
+      }
+      h1 {
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        line-height: 1;
+        letter-spacing: -0.04em;
+        margin: 0.62em 0;
+      }
+      dl {
+        margin: 2em 0;
+        display: grid;
+        grid-template-columns: 45% 1fr;
+        row-gap: 0.9em;
+      }
+      dt,
+      p {
+        color: #c7d4df;
+      }
+      dd {
+        margin: 0;
+        font-weight: 620;
+      }
+      a {
+        color: #ffbc80;
+        font-weight: 650;
+        text-underline-offset: 0.28em;
+      }
+      @media (max-width: 750px) {
+        body {
+          background:
+            linear-gradient(0deg, #06121dfc 27%, #06121d82 98%),
+            url('./src/view/assets/opening-portrait.webp') center / cover;
+        }
+        dl {
+          font-size: min(4vw, 1rem);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div role="img" aria-label="{{title}}"><!--wordmark--></div>
+      <h1>Credits</h1>
+      <p>Created by Arav Jain with OpenAI Codex.</p>
+      <dl>
+        <dt>Inventor</dt>
+        <dd>[INVENTOR]</dd>
+        <dt>Helmet AI</dt>
+        <dd>[AI]</dd>
+        <dt>Co-founder</dt>
+        <dd>[COFOUNDER]</dd>
+        <dt>Company</dt>
+        <dd>[COMPANY]</dd>
+      </dl>
+      <p>
+        The suit, aircraft and environments use procedural models. The game generates the flight, wind and
+        impact sounds as you fly.
+      </p>
+      <a href="/third-party-notices.txt">Art, fonts and software licenses</a>
+    </main>
+  </body>
+</html>

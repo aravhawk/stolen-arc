@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1013" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="fetch" crossorigin href="/src/view/assets/citrus-orchard-road.webp" />
+    <link rel="preload" as="fetch" crossorigin href="/src/view/assets/kloppenheim-06.hdprobe" />
+    <title>{{title}}</title>
+    <script>
+      // Choose the opening before the first paint. A challenge has
+      // priority even while its recording is still being validated.
+      {
+        const url = new URL(location.href)
+        const q = url.searchParams
+        if (url.hash.startsWith('#ghost=')) document.documentElement.dataset.entry = 'race'
+        else if (q.has('jump') || (!q.has('debug') && !q.has('menu'))) {
+          let trained = false
+          try { trained = JSON.parse(localStorage.getItem('hard-deck.settings') || '{}').trained === true } catch {}
+          if (!trained || q.has('jump')) document.documentElement.dataset.entry = 'jump'
+        }
+      }
+    </script>
+    <meta
+      name="description"
+      content="Catch your suit in freefall. Fly through a storm, rescue a pilot and recover the stolen steering joint."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{title}}" />
+    <meta
+      property="og:description"
+      content="Catch your suit in freefall. Fly through a storm, rescue a pilot and recover the stolen steering joint."
+    />
+    <meta property="og:image" content="{{cover}}" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content="{{title}}. A red and gold armored figure above a carrier at sea." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="{{cover}}" />
+    <meta name="twitter:image:alt" content="{{title}}. A red and gold armored figure above a carrier at sea." />
+    <meta name="twitter:title" content="{{title}}" />
+    <meta
+      name="twitter:description"
+      content="Catch your suit in freefall. Fly through a storm, rescue a pilot and recover the stolen steering joint."
+    />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="flight-mark" viewBox="0 0 62 36">
+        <!--crest-->
+      </symbol>
+    </svg>
+    <canvas id="world"></canvas>
+    <picture id="opening">
+      <source media="(min-aspect-ratio: 2/1)" srcset="/src/view/assets/opening-wide.webp" />
+      <source media="(max-aspect-ratio: 2/3)" srcset="/src/view/assets/opening-portrait.webp" />
+      <source media="(max-aspect-ratio: 11/10)" srcset="/src/view/assets/opening-tablet.webp" />
+      <source media="(max-aspect-ratio: 29/20)" srcset="/src/view/assets/opening-narrow.webp" />
+      <source media="(max-aspect-ratio: 17/10)" srcset="/src/view/assets/opening-laptop.webp" />
+      <img src="/src/view/assets/opening.webp" alt="" fetchpriority="high" />
+    </picture>
+    <header>
+      <svg class="insignia" viewBox="0 0 62 36" aria-hidden="true"><use href="#flight-mark" /></svg>
+      <nav id="modes" aria-label="Flight mode">
+        <button data-mode="campaign" aria-pressed="true">Campaign</button>
+        <button data-mode="endless">Survival</button>
+        <button data-mode="daily">Daily run</button>
+        <button data-mode="lab">Workshop</button>
+        <button id="chapter-select">Chapter one</button>
+      </nav>
+      <nav id="tools" aria-label="Flight settings">
+        <button id="help" aria-label="Controls and settings" title="Controls and settings (H)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M1 5h22v14H1z M4 9h1m3 0h1m3 0h1m3 0h1m2 0h1M4 12h1m2 0h1m3 0h1m3 0h1m3 0h1M7 15h10" />
+          </svg>
+          <span>Controls</span>
+        </button>
+        <div id="settings">
+          <button id="sound" title="Toggle audio (M)" aria-label="Mute sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l6-5v16l-6-5H3Z" />
+              <path id="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+            </svg>
+          </button>
+          <input type="range" id="volume" aria-label="Volume" min="0" max="100" />
+          <button id="ghost" aria-label="Personal best ghost" aria-pressed="true">
+            Ghost <span>On</span> <kbd data-pad="X">O</kbd>
+          </button>
+          <button
+            id="helmet-view"
+            aria-keyshortcuts="Z"
+            aria-label="Helmet view"
+            aria-pressed="false"
+            title="Switch flight view (Z)"
+          >
+            View <span>Chase</span> <kbd data-pad="R3">Z</kbd>
+          </button>
+          <select id="quality" aria-label="Graphics quality">
+            <option value="Auto">Auto</option>
+            <option>Ultra</option>
+            <option>High</option>
+            <option>Balanced</option>
+          </select>
+        </div>
+      </nav>
+    </header>
+    <main id="menu">
+      <section class="brief">
+        <h1 aria-label="{{title}}"><!--wordmark--></h1>
+        <div class="entry-brief">
+          <div id="welcome">
+            <p id="flight-card"><strong></strong><span></span></p>
+            <div class="flight-actions">
+              <button id="start-training" class="primary">Start chapter <kbd data-pad="A">Enter</kbd></button>
+              <button id="skip-intro">Skip lessons <kbd data-pad="B">Esc</kbd></button>
+            </div>
+          </div>
+          <p id="preparing" role="status">Opening ghost race…</p>
+        </div>
+        <div class="mission-brief">
+          <div class="mission-line">
+            <button id="choose" aria-controls="route" aria-expanded="false" title="Select mission">
+              <span id="mission-name"><!--mission--></span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 2 6 6-6 6" /></svg>
+            </button>
+            <div id="mode-info" hidden></div>
+            <span id="caption">01</span>
+          </div>
+          <p id="briefing"><!--brief--></p>
+        </div>
+        <section id="altitudes" aria-label="Release altitude, module order and landing site">
+          <span id="release-label">Release</span>
+          <div id="drops">
+            <button aria-pressed="true" title="Standard (1)">4,000 m</button>
+            <button aria-pressed="false" title="Hot drop (2)">3,000 m</button>
+            <button aria-pressed="false" title="Low drop (3)">2,500 m</button>
+          </div>
+          <div id="fixed-plan" hidden><b id="height"></b><span>Suit</span><b id="loadout"></b></div>
+          <button id="formation" aria-keyshortcuts="F">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h15l-4-4m5 10H3l4 4" /></svg>
+            <span id="formation-name"><!--order--></span>
+          </button>
+          <button id="site" aria-keyshortcuts="L" aria-label="Landing site, Carrier. Change site" title="Change landing site (L)">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="7.25"/>
+              <path d="M2.8 10H.4M19.6 10h-2.4m-7.2 7.2v2.4M10 .4v2.4M7.8 6.6v6.8M12.2 6.6v6.8M8 10h4"/>
+            </svg>
+            <span id="site-name">Carrier</span>
+          </button>
+        </section>
+        <div class="flight-actions">
+          <button id="launch" class="primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 4 12 10 22 4V8L12 14 2 8ZM2 12 12 18 22 12V16L12 22 2 16Z" />
+            </svg>
+            <span id="launch-title">Deploy</span><kbd data-pad="A">Enter</kbd>
+          </button>
+          <div class="shortcuts-flight">
+            <button id="quick">Skip to combat <kbd data-pad="X">T</kbd></button>
+            <button id="practice">Landing drill <kbd data-pad="B">B</kbd></button>
+          </div>
+        </div>
+        <div id="best"></div>
+      </section>
+      <section id="route" hidden aria-labelledby="routes-title">
+        <button id="return" class="quiet">← Campaign</button>
+        <h2 id="routes-title">Missions</h2>
+        <div id="missions"></div>
+      </section>
+      <section id="lab" hidden>
+        <div class="build-name">
+          <h2 id="equipped"></h2>
+          <span id="upgrade-target"></span><span id="mark-ability"></span>
+        </div>
+        <div class="ledger"><span>System</span><span>Effect</span><b id="credits"></b></div>
+        <div id="systems"></div>
+        <div class="lab-foot">
+          <button id="back">← Flight deck</button><button id="erase" class="quiet">Reset progress</button>
+        </div>
+        <div class="lab-foot" id="confirm-erase" hidden>
+          <span>Erase current progress and manual runs? Earlier assisted records stay saved.</span>
+          <button id="cancel-erase">Cancel</button>
+          <button id="erase-all">Reset progress</button>
+        </div>
+      </section>
+      <section id="turntable" hidden aria-label="Suit preview">
+        <div class="inspection">
+          <div class="service">
+            <button id="deploy" aria-pressed="false" aria-keyshortcuts="B"><kbd data-pad="Y">B</kbd> <span>Raise pods</span></button>
+            <button id="unseal" aria-pressed="false" aria-keyshortcuts="V"><kbd data-pad="R3">V</kbd> <span>Open helmet</span></button>
+          </div>
+          <button id="inspect" aria-pressed="false">Inspect +</button>
+        </div>
+        <div
+          id="rotate"
+          tabindex="0"
+          aria-label="Drag or use arrow keys to rotate and pan the suit. Use the wheel to zoom."
+        ></div>
+        <div class="finishes">
+          <span id="finish" aria-live="polite"></span>
+          <div id="marks"></div>
+        </div>
+      </section>
+      <aside id="pad-help"></aside>
+      <div id="storage-note" role="status"></div>
+      <div id="ghost-note" role="status"></div>
+    </main>
+    <div id="hud" hidden>
+      <canvas id="tactical" aria-label="Flight instruments"></canvas>
+      <section id="coach" aria-label="Flight instructions" hidden>
+        <div id="lesson-step"></div>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="lesson-heading"></h2>
+          <p id="lesson-action"></p>
+        </div>
+        <p id="lesson-hint"></p>
+        <div id="lesson-progress" hidden></div>
+        <div id="lesson-detail"></div>
+      </section>
+      <div id="chapter-overlay" hidden>
+        <div id="story-caption" role="status" aria-atomic="true" hidden><b></b><span></span></div>
+        <button id="skip-opening" hidden>Skip opening <kbd data-pad="A">Enter</kbd></button>
+        <button id="pick-part" tabindex="-1" hidden></button>
+        <button id="focus-part" hidden><span></span> <kbd data-pad="A / ×">Enter</kbd></button>
+        <button id="range-toggle" hidden></button>
+        <aside id="bench-file" hidden>
+          <button id="document-tab" aria-expanded="true">Sale record</button>
+          <div><strong></strong><span></span><b></b></div>
+        </aside>
+        <div id="chapter-route" hidden></div>
+      </div>
+      <section id="exercise" hidden aria-live="polite">
+        <h2 id="exercise-name"></h2>
+        <p id="exercise-goal"></p>
+        <button class="primary" id="continue-exercise"><span id="continue-label"></span><kbd data-pad="A">Enter</kbd></button>
+      </section>
+      <button id="pause-flight" title="Pause and view controls" aria-label="Pause flight">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16m8-16v16" /></svg>
+        <kbd data-pad="Start">Esc</kbd>
+      </button>
+      <div id="race-target" hidden>
+        <div aria-label="Ghost target">
+          <strong>Beat</strong><span id="target-score"></span><time id="target-time"></time>
+        </div>
+        <button id="watch-ghost" aria-keyshortcuts="U" title="Pause this race and watch the ghost">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z" /></svg>
+          Watch ghost <kbd data-pad="Start then L3">U</kbd>
+        </button>
+      </div>
+      <div id="touch-flight" hidden>
+        <div id="touch-options">
+          <button id="touch-pause" aria-label="Pause and controls">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16m8-16v16" /></svg>
+          </button>
+          <button id="touch-retry" aria-label="Retry">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a7.6 7.6 0 1 1 1.3 6M5 4v7h7" /></svg>
+          </button>
+        </div>
+        <div id="stick-base" aria-hidden="true"><i></i><span>Steer</span></div>
+        <div id="touch-actions"></div>
+      </div>
+      <div id="notice" role="status"></div>
+      <div id="aria" aria-live="polite"></div>
+    </div>
+    <section id="result" aria-labelledby="outcome" hidden inert>
+      <div class="record-bar">
+        <div class="record-logo">
+          <svg class="insignia" viewBox="0 0 62 36" aria-hidden="true"><use href="#flight-mark" /></svg>
+          <span class="game-name">{{title}}</span>
+          <span id="context"></span>
+          <span id="flight-meta"></span>
+        </div>
+        <div class="exports">
+          <button id="watch" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z" /></svg>
+            Replay <kbd data-pad="LB">W</kbd>
+          </button>
+          <button id="share-ghost" hidden aria-keyshortcuts="G" title="Copy a replay link or save a long run as a ghost file">
+            <span aria-live="polite">Share ghost</span> <kbd data-pad="↓">G</kbd>
+          </button>
+          <button id="copy">Copy score</button>
+          <button id="download">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 15v5h16v-5" /></svg>
+            Save image
+          </button>
+        </div>
+      </div>
+      <div class="record-sheet">
+        <h2 id="outcome"></h2>
+        <p class="points">
+          <span id="readout"></span>
+          <span class="units"><span id="unit"></span><span id="measure"></span></span>
+        </p>
+        <p id="flight-note"></p>
+        <p id="earned"></p>
+        <div class="copy-target">
+          <dl id="metrics"></dl>
+          <textarea id="summary" readonly hidden aria-label="Score summary"></textarea>
+        </div>
+        <div id="race-verdict" role="status" hidden>
+          <strong id="winner"></strong><span id="points-gap"></span><span id="time-gap"></span>
+        </div>
+        <div class="ranking">
+          <span id="medals" role="img"><i></i><i></i><i></i></span>
+          <p id="stats" role="status"></p>
+        </div>
+        <div class="actions">
+          <button class="primary" id="next">Open workshop <kbd data-pad="A">Enter</kbd></button>
+          <button id="retry">Retry <kbd data-pad="Back">R</kbd></button>
+          <button id="reference" aria-keyshortcuts="U" hidden>Watch ghost <kbd data-pad="RB">U</kbd></button>
+          <button id="again">Quick sortie <kbd data-pad="X">T</kbd></button>
+          <button id="rehearse" hidden>Landing drill <kbd data-pad="X">B</kbd></button>
+          <button id="exit">Menu <kbd data-pad="B">Esc</kbd></button>
+        </div>
+      </div>
+      <canvas id="card" hidden></canvas>
+    </section>
+    <section id="replay" aria-label="Flight replay" hidden>
+      <div class="record-bar">
+        <div class="record-logo">
+          <svg class="insignia" viewBox="0 0 62 36" aria-hidden="true"><use href="#flight-mark" /></svg>
+          <span class="replay-title">{{title}} · Replay</span><span id="chapter"></span>
+        </div>
+        <div class="exports">
+          <button id="race" hidden>Race ghost <kbd data-pad="Back">R</kbd></button>
+          <button id="share-replay" aria-keyshortcuts="G">
+            <span aria-live="polite">Share ghost</span> <kbd data-pad="↓">G</kbd>
+          </button>
+          <button id="lens" aria-pressed="false" title="Follow each lock. Drag to orbit, scroll to zoom.">
+            Suit cam <kbd data-pad="R3">C</kbd>
+          </button>
+          <button id="helmet-replay" aria-pressed="false" aria-keyshortcuts="Z" title="Switch to the helmet after suit-up">
+            Helmet <kbd data-pad="L3">Z</kbd>
+          </button>
+          <button id="still" title="Save this frame without instruments">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7h5l2-3h4l2 3h5v13H3Z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+            Save frame
+          </button>
+          <button id="hide" title="Click anywhere to restore controls">Hide <kbd data-pad="X">V</kbd></button>
+          <button id="end-replay">Debrief <kbd data-pad="B">Esc</kbd></button>
+        </div>
+      </div>
+      <div class="transport">
+        <button id="play" aria-label="Pause replay" title="Play or pause (Space)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path /></svg>
+        </button>
+        <button id="prev" aria-label="Previous event" title="Previous event ([)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14m14-14L8 12l11 7Z" /></svg>
+        </button>
+        <button id="forward" aria-label="Next event" title="Next event (])">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l11 7-11 7Z" /></svg>
+        </button>
+        <div class="play-measure">
+          <span id="plot-height" aria-label="Altitude"></span>
+          <time id="position"></time>
+        </div>
+        <div class="timeline">
+          <svg class="height-plot" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+            <path id="height-line" vector-effect="non-scaling-stroke" />
+          </svg>
+          <input
+            type="range"
+            id="seek"
+            aria-label="Replay time"
+            title="Seek with the arrows or step one tick with , and ."
+            step="1"
+          />
+          <div id="marks-track"></div>
+        </div>
+        <div class="play-measure">
+          <span id="plot-speed" aria-label="Vertical speed"></span>
+          <time id="duration"></time>
+        </div>
+        <button id="rate" title="Playback speed (S)" aria-label="Playback speed">1×</button>
+      </div>
+    </section>
+    <dialog id="pause" aria-labelledby="pause-title">
+      <div class="actions">
+        <h2 id="pause-title">Controls</h2>
+        <p id="card-copy" hidden></p>
+        <button id="open-ghost" aria-keyshortcuts="G">Open ghost <kbd>G</kbd></button>
+        <button id="watch-paused" aria-keyshortcuts="U" hidden>Watch ghost <kbd data-pad="L3">U</kbd></button>
+        <input id="ghost-file" type="file" accept=".hdghost" hidden />
+        <button id="leave" aria-label="Return to menu">Menu</button>
+        <button class="primary" id="resume" autofocus>Resume <kbd data-pad="B">Esc</kbd></button>
+      </div>
+      <div id="checkpoints">
+        <button id="previous-ghost" hidden></button>
+        <button id="retry-stage">Retry stage</button>
+        <button id="training">Replay chapter</button>
+        <button id="skip-training">Skip lessons</button>
+      </div>
+      <div class="manual">
+        <div>
+          <nav id="guides" aria-label="Flight phase">
+            <button data-guide="fall">Freefall</button>
+            <button data-guide="flight">Combat</button>
+            <button data-guide="rescue">Rescue</button>
+            <button data-guide="deck">Landing</button>
+          </nav>
+          <dl id="guide"></dl>
+        </div>
+        <figure>
+          <canvas id="guide-display" aria-hidden="true" width="1000" height="600"></canvas>
+          <figcaption id="guide-tip"></figcaption>
+        </figure>
+      </div>
+      <div id="flight-options" role="group" aria-label="Flight aids and camera">
+        <button id="steady" data-switch="freeDrift">Steadying <span></span><small>Slow drift and spin on release</small></button>
+        <button id="reach" data-switch="shortReach">Catch range <span></span><small>Reach farther on a close pass</small></button>
+        <button id="homing" data-switch="straightMissiles">Missile homing <span></span><small>Follow targets you lock</small></button>
+        <button id="hit-area" data-switch="preciseHits">Larger targets <span></span><small>Count shots near the edge</small></button>
+        <button id="motion">Camera motion <span></span><small>Limit turns and remove boost zoom</small></button>
+      </div>
+      <div id="pause-settings">
+        <div class="shortcuts" id="shortcuts"></div>
+        <a id="notices" href="/credits.html" target="_blank" rel="noopener">{{title}} credits</a>
+      </div>
+    </dialog>
+    <dialog id="recovery" aria-labelledby="restore-title">
+      <svg class="insignia" viewBox="0 0 62 36" aria-hidden="true"><use href="#flight-mark" /></svg>
+      <h2 id="restore-title">Restoring graphics</h2>
+      <p id="held" role="status"></p>
+    </dialog>
+    <script>
+      // The title can be interactive before the flight module finishes loading.
+      // Keep only menu commands. Release both listeners as soon as it takes over.
+      {
+        const waiting = new AbortController()
+        const menuInputs = []
+        addEventListener('click', (event) => {
+          const button = event.target instanceof Element && event.target.closest('button')
+          if (button) menuInputs.push(button)
+        }, { signal: waiting.signal })
+        addEventListener('keydown', (event) => {
+          if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return
+          if (!(event.target instanceof Element) || event.target.closest('input, select')) return
+          if (!/^(Enter|Escape|Key[BFHLMRTV]|Digit[123]|Arrow(Left|Right|Up|Down))$/.test(event.code)) return
+          event.preventDefault()
+          menuInputs.push(event)
+        }, { signal: waiting.signal })
+        addEventListener('deck-controls', ({ detail }) => {
+          waiting.abort()
+          menuInputs.forEach(detail)
+        }, { once: true })
+      }
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

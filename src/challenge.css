@@ -1,0 +1,130 @@
+#race-target {
+  position: absolute;
+  /* Leave room for the visor's score, wave and live award. Its last
+     baseline is at 106, with head motion on top of the scaled type. */
+  top: max(71px, min(17.78vh, 12.5vw, 231px));
+  left: 5%;
+  font: 500 clamp(11px, min(1.1vw, 1.84vh), 19px) var(--mono);
+  white-space: nowrap;
+  text-shadow:
+    0 1px 2px #010810,
+    1px 0 #010810b0,
+    -1px 0 #010810b0,
+    0 -1px #010810b0;
+}
+#race-target > div,
+#race-verdict {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1em;
+}
+#race-target strong {
+  color: #ffbc6d;
+  font: inherit;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#watch-ghost {
+  pointer-events: auto;
+  height: 2.65em;
+  gap: 0.6em;
+  font:
+    615 1em 'Archivo Variable',
+    sans-serif;
+  color: #def8fb;
+  text-shadow: inherit;
+}
+#watch-ghost svg {
+  height: 1.02em;
+  width: 1.02em;
+  stroke-width: 2;
+}
+#watch-ghost kbd {
+  font-size: 0.9em;
+  color: inherit;
+}
+#race-verdict {
+  margin-top: 2vh;
+  font: 500 clamp(11px, min(1.14vw, 2vh), 19px) var(--mono);
+  white-space: nowrap;
+}
+#winner {
+  color: var(--paper);
+  font:
+    680 1.27em 'Archivo Variable',
+    sans-serif;
+}
+#winner[data-win] {
+  color: #9bedd5;
+}
+#race-verdict:not([hidden]) + .ranking {
+  margin-top: 1vh;
+}
+#result:has(#race-verdict:not([hidden])) .actions {
+  margin-top: 3.4vh;
+}
+@media (hover: hover) and (pointer: fine) {
+  #watch-ghost:hover,
+  #reference:hover,
+  #watch-paused:hover {
+    color: #ffbc6d;
+  }
+}
+@media (orientation: portrait) {
+  #race-target {
+    top: clamp(66px, min(15.3dvh, 23vw), 152px);
+    right: 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #race-target > div,
+  #race-verdict {
+    gap: 0.8em;
+  }
+  #watch-ghost {
+    height: 40px;
+  }
+  #watch-ghost kbd,
+  #watch-paused kbd {
+    display: none;
+  }
+  #replay:has(#race:not([hidden])) .record-logo {
+    padding-right: 66px;
+  }
+  #replay:has(#race:not([hidden])) #end-replay {
+    position: absolute;
+    top: -8px;
+    right: 0;
+  }
+  #replay:has(#race:not([hidden])) .timeline + .play-measure {
+    padding-left: 3vw;
+  }
+}
+@media (min-aspect-ratio: 3/2) and (max-height: 435px) {
+  #watch-ghost {
+    height: 36px;
+    font-size: 12px;
+  }
+  #race-target > div,
+  #race-verdict {
+    gap: 0.8em;
+  }
+  #race-verdict {
+    margin-top: 1.6dvh;
+  }
+  #result:has(#race-verdict:not([hidden])) .actions {
+    margin-top: 2.2dvh;
+  }
+  #race-target {
+    left: max(88px, 13vw);
+    /* The visor reserves this footprint for both the target and its
+       radio line. Keep the bearing clear even between two callouts. */
+    padding-bottom: 22px;
+  }
+  #hud #race-target:not([hidden]) ~ #aria {
+    top: calc(max(71px, 17.78vh) + 54px);
+    left: max(88px, 13vw);
+    bottom: auto;
+  }
+}

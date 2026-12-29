@@ -1,0 +1,1108 @@
+/* On tall screens the head, chest and visor sit above the controls. */
+@media (max-aspect-ratio: 11/10) {
+  :root {
+    --gutter: clamp(16px, 5.5vw, 42px);
+    --systems: clamp(294px, 42dvh, 440px);
+  }
+  #opening img {
+    object-position: 50% 30%;
+  }
+  header {
+    top: 12px;
+    height: 40px;
+    justify-content: space-between;
+  }
+  .insignia {
+    margin-right: 14px;
+  }
+  #modes {
+    gap: clamp(9px, 3vw, 25px);
+  }
+  #modes button {
+    white-space: nowrap;
+    font-size: clamp(10px, 2.45vw, 13px);
+    letter-spacing: 0.035em;
+  }
+  #help span,
+  .shortcuts-flight kbd,
+  .inspection kbd,
+  .primary kbd,
+  .exports kbd {
+    display: none;
+  }
+  #tools {
+    gap: 6px;
+  }
+  #help,
+  #sound {
+    width: 26px;
+    height: 38px;
+  }
+  #menu {
+    align-items: flex-end;
+    padding: 0 var(--gutter) max(5.65dvh, 42px);
+    background: linear-gradient(
+      0deg,
+      #050a0efa 0%,
+      #070e13ed 23%,
+      #09121766 43%,
+      transparent 60%,
+      transparent 82%,
+      #040910c7 100%
+    );
+  }
+  .brief,
+  #lab,
+  #route {
+    width: 100%;
+    max-width: 580px;
+    margin-inline: auto;
+  }
+  h1 {
+    width: min(56vw, 26dvh);
+  }
+  .mission-brief {
+    margin-top: clamp(12px, 2.2dvh, 28px);
+  }
+  .mission-line {
+    gap: 12px;
+    height: 32px;
+  }
+  #mode-info {
+    font-size: min(4.66cqi, 23px);
+    white-space: nowrap;
+  }
+  #mode-info:not([hidden]) + #caption {
+    font-size: 11px;
+  }
+  #choose {
+    min-height: 32px;
+  }
+  #choose {
+    font-size: clamp(16px, 5.2cqi, 24px);
+  }
+  #choose:not([hidden]) ~ #caption {
+    font-size: 13px;
+  }
+  #briefing {
+    line-height: 1.35;
+    height: 2.7em;
+    font-size: clamp(13px, 2.8vw, 17px);
+    max-width: 100%;
+    margin-top: 0.45dvh;
+    text-wrap: pretty;
+  }
+  #altitudes {
+    margin-top: 0.5dvh;
+    height: 75px;
+    align-content: start;
+  }
+  #altitudes,
+  #altitudes:has(#site:not([hidden])) {
+    flex-wrap: wrap;
+    gap: 3px 20px;
+  }
+  #altitudes #drops {
+    width: 100%;
+    gap: min(8.5vw, 48px);
+  }
+  #altitudes #fixed-plan {
+    flex-basis: 62%;
+  }
+  #fixed-plan + #formation:not([hidden]) {
+    margin-right: auto;
+  }
+  #drops button,
+  #site,
+  #formation {
+    height: 36px;
+    font-size: 14px;
+  }
+  #formation::before {
+    display: none;
+  }
+  #site::before {
+    margin-right: 8px;
+  }
+  .flight-actions {
+    margin-top: clamp(8px, 1.5dvh, 24px);
+    gap: 8vw;
+    height: 64px;
+  }
+  .shortcuts-flight:has(#quick[hidden]) {
+    display: none;
+  }
+  .shortcuts-flight {
+    grid-template-rows: repeat(2, 32px);
+  }
+  .shortcuts-flight button {
+    font-size: 14px;
+  }
+  .primary {
+    min-width: 0;
+    flex: 1;
+    height: 54px;
+  }
+  #best {
+    top: calc(100% + 7px);
+    line-height: 1.36;
+    font-size: 10px;
+  }
+  #menu:has(#route:not([hidden])) {
+    background: linear-gradient(0deg, #050a0ef7 24%, #060b10c9 52%, transparent 86%, #040910b0);
+  }
+  #route {
+    padding-bottom: 2dvh;
+  }
+  h2 {
+    font-size: clamp(31px, 6vw, 46px);
+    margin: 0.8vh 0 1.6vh;
+  }
+  #missions button {
+    height: clamp(66px, 9.6dvh, 90px);
+  }
+  #menu.workshop,
+  #menu.workshop:has(#inspect[aria-pressed='true']) {
+    padding-bottom: 0;
+    background: linear-gradient(
+      to top,
+      #080d10 0,
+      #080d10 calc(var(--systems) - 10px),
+      #080d10da calc(var(--systems) + 22px),
+      transparent calc(var(--systems) + 66px),
+      transparent calc(100% - 106px),
+      #05090de6 calc(100% - 55px)
+    );
+  }
+  #turntable {
+    left: var(--gutter);
+    top: 58px;
+    bottom: var(--systems);
+  }
+  .inspection {
+    grid-template-columns: 1fr 1.15fr 0.9fr;
+    gap: 5px;
+    max-width: 580px;
+  }
+  .inspection button {
+    font-size: clamp(10px, 2.65vw, 14px);
+    height: 37px;
+  }
+  .inspection button[aria-pressed='true'] {
+    color: #ff8854;
+  }
+  .finishes {
+    justify-content: space-between;
+    gap: 4px;
+    width: 100%;
+    max-width: 500px;
+  }
+  #finish {
+    text-align: left;
+    width: auto;
+    font-size: clamp(9px, 2.45vw, 12px);
+  }
+  #marks {
+    gap: 3px;
+  }
+  #marks button {
+    width: clamp(28px, 8vw, 56px);
+    font-size: 12px;
+  }
+  #lab {
+    height: var(--systems);
+    padding: 1.3dvh 0 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .build-name h2 {
+    margin: 3px 0 1.38dvh;
+  }
+  .build-name span {
+    font-size: 12px;
+  }
+  .ledger {
+    margin-bottom: 1dvh;
+  }
+  #systems {
+    flex: 1;
+    display: grid;
+    grid-template-rows: repeat(5, 1fr);
+  }
+  .module {
+    min-height: 0;
+    font-size: clamp(13px, 3.2vw, 17px);
+  }
+  .module small {
+    margin-bottom: 0;
+    font-size: 10px;
+  }
+  .module b {
+    font-size: clamp(10px, 2.6vw, 14px);
+  }
+  .segments {
+    margin-top: 4px;
+  }
+  .lab-foot {
+    margin: 0;
+    height: max(5.8dvh, 40px);
+  }
+  #lab:has(#confirm-erase:not([hidden])) .lab-foot:not(#confirm-erase) {
+    display: none;
+  }
+  #confirm-erase {
+    font-size: 11px;
+  }
+  #result {
+    align-items: end;
+    padding: 0 var(--gutter) max(4dvh, 21px);
+    background: linear-gradient(
+      0deg,
+      #04090efc 0%,
+      #070e13ef 26%,
+      #060d1494 42%,
+      transparent 62%,
+      transparent 80%,
+      #020810d9 98%
+    );
+  }
+  .record-bar {
+    top: 12px;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .record-logo {
+    display: flex;
+    width: 100%;
+    gap: 9px;
+  }
+  #flight-meta {
+    margin-left: auto;
+  }
+  .record-logo .insignia {
+    width: 26px;
+  }
+  .exports {
+    font-size: clamp(12px, 2.7vw, 17px);
+    justify-content: space-between;
+    gap: 4vw;
+    width: 100%;
+  }
+  .exports svg {
+    width: 14px;
+  }
+  .exports button {
+    height: 36px;
+  }
+  .record-sheet {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 580px;
+    position: relative;
+    isolation: isolate;
+  }
+  /* Anchor the wash to the copy, including a taller failure or race
+     report, so the deck markings stay behind the text and off the suit. */
+  .record-sheet::before {
+    content: '';
+    position: absolute;
+    inset: -4dvh -50vw 45%;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(transparent, #03080dbd 22%, transparent);
+  }
+  #outcome {
+    font-size: clamp(26px, min(8.5vw, 5dvh), 42px);
+    line-height: 1.14;
+  }
+  #result .points {
+    font-size: clamp(43px, min(16vw, 10dvh), 90px);
+    margin: 1.2dvh 0 2dvh;
+  }
+  #measure {
+    font-size: 11px;
+    bottom: calc(100% + 7px);
+  }
+  #flight-note {
+    margin: 0 0 2dvh;
+    font-size: 14px;
+  }
+  #metrics {
+    padding: 2dvh 0;
+    gap: 2.2vw;
+  }
+  #metrics dd {
+    font-size: clamp(14px, 3.75vw, 22px);
+  }
+  #metrics dt {
+    letter-spacing: 0.02em;
+  }
+  .ranking {
+    margin-top: 1.8dvh;
+    gap: 10px;
+  }
+  #medals i {
+    width: 13px;
+  }
+  #result .actions {
+    margin-top: max(2.5dvh, 16px);
+    justify-content: space-between;
+    gap: 12px;
+    white-space: normal;
+  }
+  #result .actions button {
+    min-height: 44px;
+    text-align: center;
+  }
+  #result .primary {
+    min-width: 72px;
+    max-width: 40%;
+    padding: 0 0.76em;
+  }
+}
+@media (max-width: 520px) {
+  header .insignia {
+    display: none;
+  }
+  header {
+    left: 10px;
+    right: 10px;
+    gap: 6px;
+  }
+  #modes {
+    flex: 1;
+    justify-content: space-around;
+    gap: 4px;
+  }
+  #modes button {
+    width: min-content;
+    white-space: normal;
+    text-align: center;
+    letter-spacing: normal;
+    font-size: clamp(10px, 2.8vw, 12px);
+  }
+  #help svg {
+    width: 17px;
+  }
+  #tools {
+    gap: 3px;
+  }
+  .ledger,
+  .module {
+    grid-template-columns: 43% 36% 21%;
+  }
+  .ledger {
+    grid-template-columns: 43% auto max-content;
+    font-size: 9px;
+  }
+  .ledger b {
+    font-size: 10px;
+  }
+  .exports svg {
+    display: none;
+  }
+  #context {
+    font-size: 13px;
+  }
+}
+@media (max-width: 365px) {
+  #modes {
+    gap: 8px;
+  }
+  #modes button {
+    font-size: 9px;
+  }
+  #best {
+    letter-spacing: 0;
+  }
+  .module button {
+    font-size: 10px;
+  }
+  #site,
+  #formation,
+  .shortcuts-flight button {
+    font-size: 13px;
+  }
+  #metrics dt {
+    font-size: 9px;
+  }
+  #metrics dd {
+    font-size: 13px;
+  }
+  #result .actions {
+    font-size: 12px;
+    gap: 7px;
+  }
+  #result .primary {
+    font-size: inherit;
+  }
+}
+@media (max-aspect-ratio: 11/10) and (max-height: 700px) {
+  #menu {
+    padding-bottom: 38px;
+  }
+  #menu.workshop {
+    padding-bottom: 0;
+  }
+  h1 {
+    width: 23dvh;
+  }
+  .mission-brief {
+    margin-top: 7px;
+  }
+  #altitudes,
+  .flight-actions {
+    margin-top: 5px;
+  }
+  #altitudes {
+    height: 65px;
+  }
+  #site,
+  #formation,
+  #drops button {
+    height: 31px;
+  }
+  #lab {
+    padding-top: 5px;
+  }
+  .build-name h2 {
+    font-size: 26px;
+    margin: 2px 0 5px;
+  }
+  #result .points {
+    margin: 1dvh 0 2dvh;
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  #pause[open] {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px var(--gutter) 3dvh;
+    gap: 1.5dvh;
+    align-content: space-between;
+  }
+  #pause-title {
+    line-height: 1.18;
+    font-size: clamp(25px, 6vw, 42px);
+  }
+  #pause .actions {
+    font-size: 13px;
+  }
+  #pause .actions .primary {
+    flex: none;
+    height: 40px;
+    font-size: 12px;
+    padding: 0 1.3em;
+  }
+  #open-ghost kbd,
+  #settings kbd,
+  #resume kbd {
+    display: none;
+  }
+  .manual {
+    grid-template-columns: 1fr;
+    align-content: center;
+    min-height: 0;
+    gap: 1dvh;
+  }
+  #guide {
+    grid-template-columns: 36% 1fr;
+    column-gap: 8px;
+    grid-auto-rows: minmax(4.2dvh, auto);
+    font-size: clamp(12px, 3vw, 16px);
+    line-height: 1.24;
+    margin: 0.7dvh 0;
+  }
+  #guide dt {
+    white-space: pre-wrap;
+    font-size: clamp(11px, 2.3vw, 14px);
+  }
+  #guides {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  #guides button {
+    font-size: clamp(10px, 2.25vw, 15px);
+    letter-spacing: 0.035em;
+  }
+  #guide-display {
+    width: min(100%, 32dvh);
+  }
+  #guide-tip {
+    margin-top: 0.8dvh;
+    text-align: center;
+    font-size: clamp(12px, 2.7vw, 16px);
+    line-height: 1.34;
+  }
+  #pause-settings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1dvh;
+    padding-top: 1.2dvh;
+    justify-content: stretch;
+  }
+  .shortcuts {
+    justify-content: space-between;
+    gap: 3px;
+    font-size: clamp(9px, 2vw, 12px);
+  }
+  .shortcuts kbd {
+    font-size: inherit;
+  }
+  #pause-settings #settings {
+    margin: 0;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  #pause-settings #volume {
+    width: clamp(36px, 14vw, 112px);
+  }
+  #quality {
+    margin: 0;
+    padding: 8px 5px;
+  }
+  #replay .record-bar {
+    gap: 4px;
+  }
+  #replay .exports {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    column-gap: 4vw;
+    row-gap: 0;
+  }
+  #replay .transport {
+    display: grid;
+    grid-template-columns: auto auto auto 1fr 1fr auto;
+    bottom: 15px;
+    gap: 1vw;
+  }
+  .transport .timeline {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  .transport .play-measure {
+    min-width: 0;
+    gap: 4px;
+  }
+}
+@media (max-aspect-ratio: 11/10) and (max-height: 735px) {
+  #pause[open] {
+    padding: 10px var(--gutter);
+  }
+  #guide {
+    grid-auto-rows: minmax(3.85dvh, auto);
+  }
+  #guide-display {
+    width: min(90%, 22dvh);
+  }
+  #guide-tip {
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  #pause .actions {
+    font-size: 12px;
+  }
+  #pause #pause-title {
+    font-size: 21px;
+  }
+  #guide dt {
+    font-size: 10px;
+  }
+  #pause .actions .primary {
+    padding: 0 8px;
+  }
+  #pause #ghost,
+  #pause #helmet-view,
+  #settings span {
+    font-size: 11px;
+  }
+  #quality {
+    font-size: 10px;
+    padding: 6px 2px;
+  }
+  #pause-settings #volume {
+    width: 9vw;
+  }
+  #pause-settings #settings {
+    gap: 4px;
+  }
+  #pause #ghost,
+  #pause #helmet-view {
+    gap: 2px;
+  }
+  .shortcuts {
+    font-size: 9px;
+  }
+}
+
+/* In landscape the suit keeps the right half of the frame. The mission,
+   site and record can all change length without moving the launch row. */
+@media (min-aspect-ratio: 3/2) and (max-height: 435px) {
+  :root {
+    --gutter: max(3.65vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+  header {
+    top: 3px;
+  }
+  header .insignia {
+    width: 32px;
+    margin-right: 3vw;
+  }
+  #modes {
+    gap: 2.9vw;
+  }
+  #modes button,
+  #guides button {
+    font-size: clamp(11px, 1.45vw, 12px);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  #tools {
+    gap: 6px;
+  }
+  #help,
+  #sound {
+    min-width: 36px;
+    height: 36px;
+  }
+  #menu {
+    --work-width: min(49.5vw, 405px);
+    padding: 46px var(--gutter) 28px;
+    background:
+      linear-gradient(90deg, #040a0ecf 6%, #040a0e96 37%, transparent 65%),
+      linear-gradient(0deg, #04090dcc, transparent 42%, transparent 75%, #04090da3);
+  }
+  .brief {
+    width: 53vw;
+  }
+  h1 {
+    width: 52dvh;
+  }
+  .mission-brief {
+    margin-top: 2.2dvh;
+  }
+  .mission-line {
+    height: 35px;
+    gap: 12px;
+  }
+  #choose,
+  #mode-info {
+    white-space: nowrap;
+    font-size: min(20px, 5.22cqi);
+    min-height: 34px;
+  }
+  #mode-info {
+    display: flex;
+    align-items: center;
+  }
+  #briefing {
+    font-size: clamp(12px, 1.55vw, 14px);
+    line-height: 1.28;
+    height: 2.56em;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  #altitudes,
+  #altitudes:has(#site:not([hidden])),
+  #fixed-plan {
+    gap: 0 12px;
+    white-space: nowrap;
+  }
+  #altitudes {
+    height: 36px;
+    margin-top: 1.6dvh;
+  }
+  #altitudes #drops {
+    gap: 12px;
+  }
+  #site,
+  #formation {
+    gap: 6px;
+  }
+  .flight-actions,
+  .shortcuts-flight {
+    display: flex;
+    gap: 2.5vw;
+  }
+  .flight-actions {
+    margin-top: 2.4dvh;
+  }
+  .flight-actions kbd,
+  .inspection kbd,
+  .exports kbd,
+  .actions kbd,
+  #settings kbd {
+    display: none;
+  }
+  #launch {
+    height: 42px;
+    min-width: 18vw;
+    font-size: 13px;
+    gap: 8px;
+  }
+  .shortcuts-flight button {
+    height: 42px;
+    font-size: clamp(12px, 1.62vw, 14px);
+  }
+  #best {
+    white-space: pre;
+    font-size: clamp(10px, 1.25vw, 11px);
+    letter-spacing: 0;
+    top: calc(100% + 2.5dvh);
+  }
+  #route,
+  #lab {
+    width: var(--work-width);
+    padding: 0;
+  }
+  #route {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    row-gap: 2.4dvh;
+  }
+  #menu:has(#route:not([hidden])) {
+    background: linear-gradient(90deg, #050b10f2 10%, #060b10c4 46%, transparent 68%);
+  }
+  #return {
+    margin: 0;
+    height: 38px;
+    font-size: 13px;
+  }
+  #routes-title,
+  .build-name h2 {
+    margin: 0;
+    font-size: clamp(28px, 8.4dvh, 36px);
+  }
+  #routes-title {
+    grid-area: 1 / 1;
+  }
+  #missions {
+    grid-column: 1 / -1;
+  }
+  #missions button {
+    height: 15.4dvh;
+    font-size: 14px;
+    gap: 3%;
+  }
+  #missions small {
+    font-size: clamp(10px, 1.5vw, 12px);
+    margin-top: 0.3em;
+  }
+  #menu.workshop {
+    padding-bottom: 5px;
+    --bench: calc(var(--gutter) + var(--work-width) + 0.5vw);
+  }
+  #lab {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .build-name {
+    align-items: center;
+  }
+  .build-name span {
+    font-size: clamp(11px, 1.6vw, 13px);
+  }
+  .ledger {
+    margin: 1.45dvh 0 1.3dvh;
+    grid-template-columns: 40% auto max-content;
+    font-size: 10px;
+    letter-spacing: 0.01em;
+  }
+  #systems {
+    display: grid;
+    flex: 1;
+    grid-template-rows: repeat(5, 1fr);
+  }
+  .module {
+    min-height: 0;
+    font-size: clamp(12px, 1.75vw, 14px);
+    grid-template-columns: 40% 40% 20%;
+  }
+  .module button {
+    height: 100%;
+  }
+  .module small {
+    margin: 0;
+    font-size: 10px;
+  }
+  .segments {
+    margin-top: 4px;
+  }
+  .lab-foot {
+    margin: 0;
+    height: 36px;
+    font-size: 13px;
+  }
+  .lab-foot button {
+    min-height: 36px;
+  }
+  #confirm-erase {
+    font-size: 11px;
+  }
+  #turntable {
+    left: calc(var(--gutter) + var(--work-width) + 1.7vw);
+    top: max(42px, 11.25dvh);
+    bottom: 2dvh;
+  }
+  .inspection {
+    grid-template-columns: 1fr 1.17fr 1.05fr;
+    gap: 3px;
+  }
+  .inspection button {
+    height: 34px;
+    font-size: clamp(10px, 1.32vw, 12px);
+    letter-spacing: 0;
+  }
+  .inspection button[aria-pressed='true'] {
+    color: #ff925d;
+  }
+  .finishes {
+    justify-content: space-between;
+    width: 100%;
+    gap: 3px;
+  }
+  #finish {
+    text-align: left;
+    width: auto;
+    font-size: clamp(9.5px, 1.28vw, 11px);
+    letter-spacing: 0;
+  }
+  #marks {
+    gap: 0;
+    flex: none;
+  }
+  #marks button {
+    width: clamp(28px, 4.9vw, 44px);
+    font-size: 12px;
+  }
+  #pause[open] {
+    padding: 8px var(--gutter);
+    gap: 6px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 38px minmax(0, 1fr) auto;
+  }
+  #pause-title {
+    font-size: clamp(26px, 8.2dvh, 36px);
+  }
+  #pause .actions {
+    font-size: 13px;
+    gap: 3.8vw;
+  }
+  #pause .actions button {
+    height: 38px;
+  }
+  #pause .primary {
+    font-size: 13px;
+  }
+  .manual {
+    grid-template-columns: 58% 38%;
+    align-items: center;
+    min-height: 0;
+  }
+  #guides button {
+    height: 34px;
+  }
+  #guide {
+    height: 49dvh;
+    margin-top: 1dvh;
+    grid-auto-rows: auto;
+    line-height: 1.17;
+    font-size: clamp(11px, 1.58vw, 13px);
+  }
+  #guide dt {
+    font-size: clamp(10px, 1.44vw, 12px);
+  }
+  #guide-display {
+    width: min(100%, 46dvh);
+  }
+  #guide-tip {
+    margin-top: 1dvh;
+    font-size: clamp(11px, 1.57vw, 13px);
+    line-height: 1.3;
+  }
+  #pause-settings {
+    padding-top: 1.4dvh;
+  }
+  #pause-settings #settings {
+    flex: 1;
+    gap: 6px;
+    margin-left: 4vw;
+  }
+  #pause-settings #volume {
+    width: 10vw;
+  }
+  #quality {
+    font-size: 11px;
+    padding: 8px 5px;
+  }
+  .shortcuts {
+    font-size: 10px;
+  }
+  .shortcuts kbd {
+    font-size: inherit;
+  }
+  .record-bar {
+    top: 4px;
+  }
+  .record-logo {
+    gap: 4px 10px;
+  }
+  .record-logo .insignia {
+    width: 30px;
+  }
+  .exports,
+  #replay .exports {
+    gap: 2.25vw;
+    font-size: clamp(11.5px, 1.64vw, 14px);
+  }
+  .exports button,
+  #result .actions button {
+    height: 38px;
+    min-width: 36px;
+  }
+  .exports svg {
+    width: 16px;
+  }
+  #result {
+    padding-top: 38px;
+  }
+  .record-sheet {
+    width: 52.5vw;
+  }
+  #outcome {
+    font-size: clamp(24px, 4.1vw, 32px);
+  }
+  #result .points {
+    font-size: 17.4dvh;
+    margin: 1.95dvh 0 2.4dvh;
+  }
+  #measure {
+    letter-spacing: 0.04em;
+  }
+  #metrics {
+    padding: 1.85dvh 0;
+  }
+  .ranking {
+    margin-top: 1.8dvh;
+  }
+  #result .primary {
+    min-width: 0;
+    font-size: 13px;
+  }
+  #result .actions {
+    margin-top: 2.4dvh;
+    gap: 2.25vw;
+    font-size: clamp(12px, 1.7vw, 14px);
+  }
+  #replay .transport {
+    bottom: 10px;
+  }
+}
+
+@media (min-aspect-ratio: 3/2) and (max-height: 435px) and (max-width: 760px) {
+  h1 {
+    width: 41dvh;
+  }
+  .mission-brief {
+    margin-top: 1.5dvh;
+  }
+  #mode-info {
+    font-size: 4.7cqi;
+  }
+  #caption {
+    font-size: 11px;
+  }
+  #altitudes {
+    flex-wrap: wrap;
+    height: 66px;
+    margin-top: 0;
+  }
+  #altitudes #drops {
+    width: 100%;
+    gap: 4.4vw;
+  }
+  #fixed-plan {
+    flex-basis: 70%;
+  }
+  #formation::before {
+    display: none;
+  }
+  #drops button,
+  #site,
+  #formation,
+  #fixed-plan {
+    height: 33px;
+  }
+  .flight-actions {
+    margin-top: 1.25dvh;
+  }
+  #launch {
+    padding: 0 1em;
+  }
+  .module b,
+  .module button,
+  .ledger b {
+    font-size: 10px;
+  }
+  .module small {
+    font-size: 9.6px;
+  }
+  .ledger {
+    font-size: 9.5px;
+  }
+  #quality {
+    padding-inline: 4px;
+  }
+  #pause-settings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding-top: 3px;
+  }
+  .shortcuts {
+    justify-content: center;
+  }
+  #pause-settings #settings {
+    margin: 0;
+  }
+  #pause-settings #volume {
+    width: 17vw;
+  }
+  #guide {
+    height: 45dvh;
+  }
+  .exports svg,
+  .record-logo .insignia {
+    display: none;
+  }
+  .record-logo {
+    grid-template-columns: auto;
+  }
+  #flight-meta,
+  #chapter {
+    font-size: 10px;
+  }
+  #context,
+  .replay-title {
+    font-size: 13px;
+  }
+  #replay .record-logo {
+    display: grid;
+    gap: 2px;
+  }
+  #chapter {
+    padding: 0;
+    border: 0;
+  }
+  #result .points {
+    font-size: 15.6dvh;
+  }
+  #result .primary {
+    padding-inline: 1em;
+    font-size: 12px;
+  }
+  #result .actions {
+    gap: 2vw;
+  }
+}

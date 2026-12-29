@@ -1,0 +1,179 @@
+#replay {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  touch-action: none;
+  background: linear-gradient(
+    #03090fe6,
+    #03090f77 8%,
+    transparent 20%,
+    transparent 71%,
+    #03090fc4 87%,
+    #03090ff7
+  );
+}
+#replay[data-mounted] {
+  cursor: grab;
+}
+#lens[aria-pressed='true'],
+#helmet-replay[aria-pressed='true'] {
+  color: #ff916b;
+}
+#replay[data-clean] {
+  background: none;
+  cursor: none;
+}
+#replay[data-clean] > * {
+  visibility: hidden;
+}
+#replay .record-logo {
+  display: flex;
+  gap: clamp(12px, 1.65vw, 34px);
+}
+.replay-title {
+  font-size: clamp(16px, 1.42vw, 27px);
+  font-weight: 650;
+  letter-spacing: -0.018em;
+}
+#chapter {
+  padding-left: 1.4em;
+  border-left: 1px solid #ffffff75;
+  font: 500 clamp(12px, 1.05vw, 18px) var(--mono);
+}
+.transport {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: max(4.9vh, 24px);
+  left: var(--gutter);
+  right: var(--gutter);
+  gap: clamp(6px, 1vw, 22px);
+  font: 500 clamp(12px, 1.07vw, 20px) var(--mono);
+}
+.transport button {
+  width: 2.4em;
+  height: 3em;
+}
+.transport button svg {
+  width: 1.4em;
+  height: 1.4em;
+}
+#play svg {
+  fill: currentColor;
+  stroke-width: 0;
+  width: 1.7em;
+  height: 1.7em;
+}
+#rate {
+  width: 4em;
+  justify-content: end;
+}
+.play-measure {
+  display: grid;
+  gap: 0.61em;
+  min-width: 9ch;
+  justify-items: end;
+}
+.timeline + .play-measure {
+  min-width: 11ch;
+  justify-items: start;
+}
+.play-measure span {
+  font-size: 0.91em;
+  color: #d1d9db;
+}
+.timeline {
+  flex: 1;
+  position: relative;
+  margin-inline: 0.5vw;
+  height: clamp(32px, 5.3vh, 75px);
+}
+.height-plot {
+  position: absolute;
+  width: calc(100% - 4px);
+  height: calc(100% - 5px);
+  left: 2px;
+  top: -2px;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+#seek {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  background: linear-gradient(90deg, var(--signal) var(--at), #f5f4ed66 var(--at)) bottom / 100% 2px no-repeat;
+}
+#seek::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--signal);
+  width: 3px;
+  height: clamp(36px, 6.1vh, 84px);
+}
+#seek::-moz-range-thumb {
+  background: var(--signal);
+  border: 0;
+  border-radius: 0;
+  width: 3px;
+  height: clamp(36px, 6.1vh, 84px);
+}
+#marks-track {
+  position: absolute;
+  inset: 0 2px;
+  pointer-events: none;
+}
+#marks-track button {
+  transition: none;
+  position: absolute;
+  width: 16px;
+  height: 19px;
+  translate: -50% 0;
+  pointer-events: auto;
+}
+#marks-track button::after {
+  content: '';
+  background: currentColor;
+  width: 2px;
+  height: 7px;
+  align-self: end;
+}
+#marks-track button[aria-current] {
+  color: var(--signal);
+}
+#marks-track button:focus-visible::before {
+  content: attr(aria-label);
+}
+#marks-track button::before {
+  position: absolute;
+  bottom: 90%;
+  white-space: nowrap;
+  color: var(--paper);
+  background: #040a0e;
+  padding: 0.35em 0.6em;
+}
+@media (hover: hover) and (pointer: fine) {
+  #replay .transport button:hover {
+    color: var(--signal);
+  }
+  #marks-track button:hover::before {
+    content: attr(aria-label);
+  }
+}
+@media (max-width: 900px) {
+  #replay kbd,
+  #watch kbd {
+    display: none;
+  }
+  .transport {
+    gap: 5px;
+  }
+  #rate {
+    width: 3.5em;
+  }
+}

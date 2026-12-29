@@ -1,0 +1,288 @@
+#result {
+  --shade: #060c1080 43%;
+  display: flex;
+  padding: 8vh var(--gutter) 0;
+  align-items: center;
+  z-index: 2;
+  background:
+    linear-gradient(90deg, #060c10f7, #060c10c9 26%, var(--shade), transparent 67%),
+    linear-gradient(0deg, #04070a86, transparent 27%, transparent 76%, #04070a8a);
+}
+#result[data-exposed] {
+  --shade: #060c10bd 49%;
+}
+/* Prepare the gradients and large glyphs behind the opaque opening.
+   The sheet is inert until the first result and leaves layout at launch. */
+#opening ~ #result[hidden]:has(#readout:empty) {
+  display: flex !important;
+  z-index: -1;
+  pointer-events: none;
+}
+#result[hidden]
+  :is(#readout, #outcome, #context, #unit, #measure, #stats, #flight-meta, #flight-note):empty::before {
+  content: '0';
+}
+.record-bar {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: 4.8vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.record-logo,
+.exports,
+.ranking,
+.points {
+  display: flex;
+  align-items: center;
+}
+.record-logo {
+  gap: clamp(16px, 1.9vw, 42px);
+}
+.record-logo .insignia {
+  margin: 0 0.7vw 0 0;
+}
+#context {
+  font-size: clamp(14px, 1.4vw, 27px);
+  font-weight: 655;
+  letter-spacing: -0.014em;
+}
+#flight-meta {
+  font: 500 clamp(11px, 0.97vw, 17px) var(--mono);
+  color: #d1dbdd;
+  white-space: pre;
+}
+.exports {
+  gap: 2.6vw;
+  font-size: clamp(13px, 1.12vw, 20px);
+}
+.exports button {
+  height: 40px;
+  gap: 0.5em;
+  white-space: nowrap;
+}
+#ghost-note {
+  position: absolute;
+  bottom: 14px;
+  max-width: 85vw;
+  color: #ffd1b7;
+  font: 500 clamp(12px, 1.03vw, 17px) var(--mono);
+}
+#storage-note:not(:empty) + #ghost-note {
+  bottom: 36px;
+}
+#race {
+  color: #ff966d;
+}
+#replay .exports {
+  gap: 2vw;
+}
+@media (hover: hover) and (pointer: fine) {
+  .exports button:hover:not(:disabled) {
+    color: #ff916b;
+  }
+}
+.record-sheet {
+  width: min(45.5vw, 83vh, 820px);
+}
+#outcome {
+  font-size: clamp(32px, min(4.35vw, 7.95vh), 86px);
+  line-height: 1;
+  margin: 0;
+}
+#result[data-failed] #outcome {
+  color: #ff8458;
+}
+#result .points {
+  color: var(--paper);
+  align-items: baseline;
+  line-height: 1;
+  margin: 1.95vh 0 3.1vh -0.044em;
+  gap: 0.16em;
+  font-size: min(11.25vw, 19.5vh, 200px);
+}
+#readout {
+  font-weight: 815;
+  letter-spacing: -0.062em;
+  font-stretch: 109%;
+}
+#readout[data-long] {
+  font-size: 0.72em;
+}
+.units {
+  display: inline-flex;
+  flex-direction: column;
+  position: relative;
+  font: 500 0.264em var(--mono);
+  line-height: 1;
+}
+#measure {
+  color: #dce2e2;
+  font-size: clamp(11px, 1.06vw, 18px);
+  text-transform: uppercase;
+  letter-spacing: 0.084em;
+  position: absolute;
+  bottom: calc(100% + 1.45vh);
+  white-space: nowrap;
+}
+#flight-note {
+  margin: -0.7vh 0 3.45vh;
+  color: #edf0ed;
+  font-size: clamp(14px, 1.3vw, 22px);
+  text-wrap: balance;
+}
+#flight-note:empty {
+  display: none;
+}
+#metrics {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+  justify-content: space-between;
+  gap: 1.2vw;
+  margin: 0;
+  padding: 3.18vh 0;
+  border-block: 1px solid var(--rule);
+}
+#metrics dt {
+  color: var(--dim);
+  font: 500 clamp(10px, 0.88vw, 16px) var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+#metrics dd {
+  font-size: clamp(16px, 1.78vw, 33px);
+  font-weight: 655;
+  letter-spacing: -0.03em;
+  margin-top: 1vh;
+  white-space: nowrap;
+}
+.ranking {
+  gap: 1.2vw;
+  margin-top: 2.6vh;
+}
+#result #stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 1em;
+  text-wrap: balance;
+  color: #d8dedd;
+  text-transform: none;
+  font-size: clamp(11px, 1.03vw, 18px);
+  letter-spacing: 0;
+  white-space: pre-wrap;
+}
+#medals {
+  display: flex;
+  gap: 2px;
+}
+#medals i {
+  background: var(--signal);
+  width: 1.17em;
+  height: 0.75em;
+  clip-path: polygon(0 0, 50% 48%, 100% 0, 100% 47%, 50% 100%, 0 47%);
+}
+#medals[data-count='2'] i:nth-child(3),
+#medals[data-count='1'] i:nth-child(n + 2) {
+  background: #cad1d359;
+}
+#result .actions {
+  gap: clamp(12px, 2vw, 40px);
+  margin-top: 5.4vh;
+  font-size: clamp(13px, 1.15vw, 22px);
+  white-space: nowrap;
+}
+#result .primary {
+  gap: 2.6vw;
+  min-width: clamp(112px, 11.7vw, 224px);
+  height: clamp(42px, 7vh, 76px);
+  font-size: clamp(14px, 1.3vw, 24px);
+}
+.copy-target {
+  position: relative;
+}
+#summary {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0.45em;
+  background: #090e11;
+  border: 1px solid var(--rule);
+  color: var(--paper);
+  font: 500 clamp(11px, 0.98vw, 18px)/1.35 var(--mono);
+  resize: none;
+  outline-offset: 0;
+  user-select: text;
+}
+#summary:focus {
+  outline: 1px solid var(--signal);
+}
+#summary::selection {
+  background: #ecf1ef;
+  color: #0c1317;
+}
+@media (max-width: 1000px) {
+  #flight-meta {
+    white-space: normal;
+  }
+  #result .actions button:not(.primary) kbd {
+    display: none;
+  }
+  .record-sheet {
+    width: 52vw;
+  }
+}
+@media (max-height: 520px) {
+  #result .actions {
+    margin-top: 3vh;
+  }
+  .record-bar {
+    top: 2vh;
+  }
+  #metrics {
+    padding: 2vh 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .exports,
+  #replay .exports {
+    gap: 1.8vw;
+  }
+  #share-replay kbd,
+  #replay #hide kbd {
+    display: none;
+  }
+  .record-logo {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 16px;
+  }
+  .record-logo .insignia {
+    grid-row: span 2;
+  }
+}
+@media (max-width: 900px) {
+  #share-ghost kbd,
+  #replay .record-logo .insignia {
+    display: none;
+  }
+}
+@media (max-height: 550px) {
+  #result .actions {
+    margin-top: 3.4vh;
+  }
+  #flight-note {
+    font-size: 12px;
+    margin-bottom: 2vh;
+  }
+  #metrics dd {
+    font-size: 14px;
+  }
+  #result .points {
+    margin-bottom: 3.2vh;
+  }
+}

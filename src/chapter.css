@@ -1,0 +1,360 @@
+#flight-card {
+  display: grid;
+  gap: 0.55em;
+  max-width: 26em;
+  text-wrap: pretty;
+}
+#flight-card strong {
+  font-size: 0.84em;
+  letter-spacing: 0.015em;
+  color: #ffcf95;
+}
+#flight-card span {
+  font-size: 0.92em;
+}
+#card-copy {
+  max-width: 52ch;
+  font-size: 0.95em;
+  white-space: pre-line;
+  color: #d0dce0;
+}
+#chapter-overlay {
+  color: #f7f9fc;
+  font-size: clamp(16px, 1.3vw, 32px);
+}
+#chapter-overlay button {
+  pointer-events: auto;
+  min-height: 46px;
+  padding: 0.75em 1.08em;
+  background: #071421db;
+  color: #fff;
+  border: 1px solid #cfe4ee66;
+  border-radius: 0.48em;
+  gap: 0.75em;
+  backdrop-filter: blur(7px);
+}
+#chapter-overlay button:is(:hover, :focus-visible) {
+  border-color: #ffd18c;
+  background: #1c2f3ef7;
+}
+#story-caption,
+#chapter-route {
+  position: absolute;
+  bottom: 8vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(74vw, 34em);
+  padding: 0.72em 1.25em 0.8em;
+  color: #fff;
+  background: #04101ce6;
+  border-radius: 0.25em;
+  text-align: center;
+  font-size: 1.1em;
+  font-weight: 530;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+#story-caption b {
+  display: block;
+  color: #ffc275;
+  font: 610 0.71em/1.55 var(--mono);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.18em;
+}
+#story-caption b:empty {
+  display: none;
+}
+#chapter-overlay.rest #story-caption {
+  top: 7vh;
+  bottom: auto;
+}
+#chapter-route {
+  bottom: auto;
+  top: 8%;
+}
+#skip-opening,
+#range-toggle {
+  position: absolute;
+  right: 4.4vw;
+  bottom: 7vh;
+}
+#chapter-overlay #focus-part {
+  position: absolute;
+  left: 50%;
+  bottom: 23%;
+  transform: translateX(-50%);
+  max-width: 94%;
+  width: max-content;
+  color: #ffdfb3;
+  border-color: #efac60;
+  background: #0a1522ee;
+  font-size: 1.12em;
+  font-weight: 650;
+}
+#focus-part::before {
+  content: '';
+  position: absolute;
+  width: 1px;
+  height: 5vh;
+  bottom: 100%;
+  left: 50%;
+  background: linear-gradient(#ffbb6600, #ffbc66);
+}
+#bench-file {
+  position: absolute;
+  bottom: 13vh;
+  left: 4vw;
+  width: min(27vw, 22em);
+  font-size: 0.9em;
+}
+#bench-file div {
+  background: #e1ded1;
+  color: #182226;
+  border-left: 5px solid #c89044;
+  margin-top: 8px;
+  padding: 1.15em;
+  box-shadow: 0 5px 15px #0004;
+}
+#bench-file span {
+  display: block;
+  line-height: 1.4;
+  margin-top: 0.43em;
+}
+#bench-file b {
+  margin-top: 1em;
+  display: inline-block;
+  color: #853927;
+  font: 630 0.81em/1.2 var(--mono);
+  text-transform: uppercase;
+  border: 2px solid currentColor;
+  border-radius: 0.3em;
+  padding: 0.4em;
+  transform: rotate(-1deg);
+}
+#chapter-overlay[data-input='touch'] kbd {
+  display: none;
+}
+#touch-flight.flying #touch-actions {
+  position: absolute;
+  inset: auto 5vw max(env(safe-area-inset-bottom), 8.75dvh);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 56px 56px;
+  pointer-events: none;
+}
+#touch-flight.flying #touch-actions button {
+  width: max(84px, 8vw);
+  pointer-events: auto;
+  font:
+    650 clamp(15px, 1.38vw, 21px) 'Archivo Variable',
+    sans-serif;
+  text-transform: none;
+  height: 56px;
+  justify-self: end;
+  border-radius: 24px;
+  grid-column: 2;
+  grid-row: 2;
+}
+#touch-flight.flying #touch-actions [data-command='Thrust'],
+#touch-flight.flying #touch-actions [data-command='Reverse'] {
+  grid-column: 1;
+  justify-self: start;
+  border: 1px solid #eefaff80;
+  box-shadow: none;
+}
+#touch-flight.flying #touch-actions [data-command='Thrust'] {
+  grid-row: 1;
+}
+#touch-flight[data-phase='bridge'] #touch-actions [data-command='Boost'] {
+  grid-row: 1;
+}
+#touch-flight.flying #stick-base {
+  top: calc(91.25dvh - 184px);
+}
+#touch-flight[data-phase='strip'] #stick-base {
+  top: calc(92dvh - 58px);
+}
+@media (max-aspect-ratio: 1/1) {
+  #flight-card {
+    max-width: 89vw;
+    gap: 0.38em;
+  }
+  #flight-card strong {
+    font-size: 0.88em;
+  }
+  #chapter-overlay {
+    font-size: clamp(15px, 3.94vw, 20px);
+  }
+  #story-caption,
+  #chapter-route {
+    width: max-content;
+    max-width: 92vw;
+    bottom: 31%;
+    font-size: 1em;
+    padding: 0.6em 0.9em;
+  }
+  #chapter-overlay.film #story-caption {
+    bottom: 22%;
+  }
+  #chapter-overlay.rest #story-caption,
+  #chapter-route {
+    top: 12%;
+    bottom: auto;
+  }
+  #chapter-overlay:has(#focus-part:not([hidden])) #story-caption {
+    bottom: 7%;
+  }
+  #chapter-overlay #focus-part {
+    bottom: 25%;
+  }
+  #bench-file {
+    width: 54vw;
+    bottom: 10vh;
+    left: 4vw;
+  }
+  #bench-file div {
+    font-size: 0.93em;
+    padding: 0.72em;
+  }
+  #range-toggle {
+    bottom: 4vh;
+    max-width: 35vw;
+    padding: 0.4em;
+  }
+  #chapter-overlay[data-mode='cross'] #range-toggle {
+    bottom: 24vh;
+  }
+  #chapter-overlay:has(#bench-file:not([hidden])) #story-caption {
+    bottom: 34%;
+  }
+  #coach[data-long] #lesson-heading {
+    font-size: 1.48em;
+  }
+}
+@media (max-height: 545px) and (orientation: landscape) {
+  #touch-flight.flying #stick-base {
+    top: 75%;
+    left: 26vw;
+  }
+  #story-caption {
+    max-width: 53vw;
+    bottom: 5%;
+    font-size: 15px;
+  }
+  #chapter-overlay #focus-part {
+    bottom: 24%;
+  }
+}
+#chapter-overlay #pick-part {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(66px, 6.7vw, 144px);
+  aspect-ratio: 1;
+  border: 2px solid #ffca73;
+  border-radius: 50%;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow:
+    0 0 0 4px #05101f91,
+    inset 0 0 0 2px #05101f91;
+}
+#chapter-overlay #pick-part:hover {
+  background: #ffbc6622;
+}
+#tactical[hidden] {
+  display: none;
+}
+#marks button[data-earned='false'] {
+  color: #abb7bb;
+}
+#marks button {
+  flex-direction: column;
+  gap: 1px;
+  width: clamp(40px, 3.5vw, 60px);
+  font-size: clamp(14px, 1.1vw, 18px);
+  line-height: 1;
+}
+#marks button .mark-prefix {
+  font-size: clamp(12px, 0.95vw, 15px);
+  text-transform: none;
+  letter-spacing: normal;
+}
+#marks button[data-earned='false']:not([aria-pressed='true']) {
+  border-bottom: 1px dashed #8999a7;
+}
+#chapter-overlay.film ~ #pause-flight {
+  display: none;
+}
+#chapter-overlay:not([hidden]) ~ #race-target {
+  top: max(1vh, env(safe-area-inset-top));
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+}
+#hud:has(#race-target:not([hidden])):has(#chapter-overlay:not([hidden])) #coach {
+  top: max(50px, 8dvh);
+}
+@media (max-aspect-ratio: 1/1) {
+  #hud:has(#race-target:not([hidden])) #chapter-overlay:not(.film, .rest):is(
+    [data-mode='steer'],[data-mode='dive'],[data-mode='slow'],[data-mode='catch'],[data-mode='boost'],
+    [data-mode='align'],[data-mode='drift'],[data-mode='burn'],[data-mode='land']
+  ) #story-caption {
+    top: max(174px, 21dvh);
+  }
+}
+#chapter-overlay:not(.film, .rest):is(
+    [data-mode='steer'],
+    [data-mode='dive'],
+    [data-mode='slow'],
+    [data-mode='catch'],
+    [data-mode='boost']
+  )
+  #story-caption {
+  bottom: auto;
+  left: auto;
+  right: 4vw;
+  transform: none;
+  top: 33vh;
+  max-width: 32vw;
+}
+@media (max-aspect-ratio: 1/1) {
+  #chapter-overlay:not(.film, .rest):is(
+      [data-mode='steer'],
+      [data-mode='dive'],
+      [data-mode='slow'],
+      [data-mode='catch'],
+      [data-mode='boost']
+    )
+    #story-caption {
+    left: 50%;
+    right: auto;
+    top: 16%;
+    max-width: 90vw;
+    transform: translateX(-50%);
+  }
+  #chapter-overlay.film #story-caption {
+    bottom: 21%;
+  }
+  #chapter-overlay:not(.rest):is(
+      [data-mode='align'],
+      [data-mode='drift'],
+      [data-mode='burn'],
+      [data-mode='land'],
+      [data-mode='thrust'],
+      [data-mode='evade'],
+      [data-mode='shoot'],
+      [data-mode='hook'],
+      [data-mode='clear'],
+      [data-mode='bridge'],
+      [data-mode='turn'],
+      [data-mode='return']
+    )
+    #story-caption {
+    bottom: auto;
+    top: 16%;
+  }
+}
